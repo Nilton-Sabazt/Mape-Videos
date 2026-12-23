@@ -1,0 +1,233 @@
+/* Ajustes por tamaño de pantalla. El prefijo "body" les da prioridad sobre el CSS de cada componente. */
+.nav__icono {
+  display: none;
+}
+
+/* ---------- Pantalla completa del reproductor ---------- */
+.marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.marco__boton {
+  justify-self: end;
+  justify-content: center;
+  min-height: 44px;
+}
+.marco.es-completa {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: #000;
+}
+.marco.es-completa .pantalla {
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+.marco.es-completa .marco__boton {
+  justify-self: center;
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Pantallas táctiles ---------- */
+@media (hover: none) {
+  body .vt-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  body .boton,
+  body .campo {
+    min-height: 44px;
+  }
+  body button.vt-genre {
+    min-height: 32px;
+  }
+  body .campo,
+  body .buscador__campo {
+    font-size: 16px; /* evita el zoom automático de iOS */
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  body .cuadricula {
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  }
+  body .cuadricula .vt-card {
+    max-width: none;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+  :root {
+    --margen: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --solape: 0px;
+    --alto-cabecera: calc(3.9rem + env(safe-area-inset-top));
+    --alto-nav: calc(3.8rem + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-bottom: var(--alto-nav);
+  }
+
+  /* Cabecera en una sola fila */
+  body .cabecera {
+    padding-top: env(safe-area-inset-top);
+    background: var(--vt-ink);
+    backdrop-filter: none; /* si no, la barra inferior quedaría atrapada dentro de la cabecera */
+  }
+  body .cabecera__interior {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+  body .marca {
+    min-height: 44px;
+    padding: 0.2rem 0.3rem;
+  }
+  body .marca__logo {
+    width: 4.6rem;
+    height: 2.2rem;
+  }
+  body .marca__icono {
+    display: none;
+  }
+  body .buscador {
+    min-width: 0;
+    flex: 1;
+  }
+  body .cuenta {
+    flex: 0 0 auto;
+    gap: 0;
+    padding: 0.3rem;
+    font-size: 0; /* solo el avatar; el texto sigue disponible para lectores de pantalla */
+  }
+  body .cuenta__avatar {
+    font-size: 0.95rem;
+  }
+
+  /* Navegación abajo, al alcance del pulgar */
+  body .nav {
+    position: fixed;
+    inset: auto 0 0;
+    width: auto;
+    height: var(--alto-nav);
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow: visible;
+    background: var(--vt-ink);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  body .nav__enlace {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.2rem;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.75rem;
+  }
+  body .nav__enlace.activo {
+    background: transparent;
+    box-shadow: inset 0 2px var(--vt-ember);
+  }
+  body .nav__icono {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  /* Portada a pantalla completa */
+  body .destacado__diapositiva {
+    min-height: calc(100vh - var(--alto-cabecera) - var(--alto-nav));
+    min-height: calc(100svh - var(--alto-cabecera) - var(--alto-nav));
+  }
+  body .destacado__velo {
+    background: linear-gradient(0deg, var(--vt-ink) 5%, rgba(11, 11, 14, 0.75) 40%, transparent 75%);
+  }
+  body .destacado__contenido {
+    width: 100%;
+    padding-bottom: 4.5rem;
+  }
+  body .destacado__acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  body .destacado__acciones .boton {
+    justify-content: center;
+    padding-inline: 0.6rem;
+  }
+  body .destacado__acciones .boton:first-child {
+    grid-column: 1 / -1;
+  }
+  body .destacado__control {
+    bottom: 1rem;
+  }
+  body .destacado__sonido {
+    top: 1rem;
+    bottom: auto;
+  }
+  body .inicio__filas {
+    padding-top: 1rem;
+  }
+
+  /* Tarjetas, filtros y detalle */
+  body .carrusel {
+    --ancho-item: min(76vw, 300px);
+  }
+  body .carrusel--ranking {
+    --ancho-item: min(68vw, 280px);
+    --ancho-numero: 3rem;
+  }
+  body .cuadricula {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .filtros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  body .filtros .campo {
+    width: 100%;
+  }
+  body .heroe__imagen,
+  body .pagina > .marco .pantalla {
+    width: calc(100% + var(--margen) * 2);
+    margin-inline: calc(var(--margen) * -1);
+    border-radius: 0;
+  }
+  body .marco.es-completa .pantalla {
+    width: 100%;
+    margin: 0;
+  }
+  body .heroe__acciones .boton,
+  body .marco__boton {
+    flex: 1 1 100%;
+    justify-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* ---------- Celular en horizontal ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  body .cabecera {
+    position: static;
+  }
+  body .destacado__diapositiva {
+    min-height: 100svh;
+  }
+  body .destacado__descripcion {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  body .pagina > .marco:not(.es-completa) .pantalla {
+    height: calc(100svh - 4rem);
+    aspect-ratio: auto;
+  }
+}
