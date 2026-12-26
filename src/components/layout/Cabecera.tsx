@@ -23,7 +23,7 @@ export function Cabecera() {
       <div className="contenedor cabecera__interior">
         <Link to="/" className="marca" aria-label="MAPE, ir al inicio">
           <span className="marca__logo">
-            <img src="/mape-logo.png" alt="MAPE" />
+            <img src={`${import.meta.env.BASE_URL}mape-logo.png`} alt="MAPE" />
           </span>
           <span className="marca__icono" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false">
